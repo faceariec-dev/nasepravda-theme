@@ -113,7 +113,7 @@
 	document.getElementById('search-count').textContent = n === 1 ? 'Nalezen 1 článek' : (n >= 2 && n <= 4 ? 'Nalezeny ' + n + ' články' : 'Nalezeno ' + n + ' článků');
 	document.title = 'Hledání: ' + q + ' – Naše pravda';
 	box.innerHTML = hits.map(function (p) {
-		return '<article class="row-item search-hit"><a class="card-media" href="' + p.u + '" tabindex="-1" aria-hidden="true"><div class="ph square"><img src="' + p.i + '" alt="" loading="lazy"></div></a>' +
+		return '<article class="row-item search-hit"><a class="card-media" href="' + p.u + '" tabindex="-1" aria-hidden="true"><div class="ph square"><img src="' + p.i + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' + p.f + '\'"></div></a>' +
 			'<div><div class="kick-row">' + (p.ty ? '<span class="type">' + esc(p.ty) + '</span>' : '') + '<a class="kicker" href="' + p.c_u + '">' + esc(p.c) + '</a></div>' +
 			'<h3 class="card-title"><a href="' + p.u + '">' + esc(p.t) + '</a></h3><div class="meta">' + esc(p.dt) + '</div></div></article>';
 	}).join('');

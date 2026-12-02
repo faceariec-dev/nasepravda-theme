@@ -26,4 +26,4 @@ Web se přizpůsobí mobilu i počítači a má tmavý režim podle nastavení z
 
 ## Co je jen ukázka
 
-Titulky článků odpovídají současnému webu. Texty článků, fotografie, data a ceny jsou ukázkové. Videa, e-shop, platby a komentáře čtenářů budou fungovat až na ostrém webu ve WordPressu.
+Titulky článků odpovídají současnému webu. Texty článků, data a ceny jsou ukázkové. Fotografie jsou ilustrační z Wikimedia Commons (viz `docs/zdroje-fotografii.html`), když se nenačtou, ukáže se záložní grafika. Videa, e-shop, platby a komentáře čtenářů budou fungovat až na ostrém webu ve WordPressu.
