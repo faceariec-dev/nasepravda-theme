@@ -36,7 +36,7 @@ body.menu-open{overflow:hidden}
 }
 @media (max-width:520px){.burger{width:34px;height:34px}.mh-right .btn-eshop{display:none!important}}
 /* Nejnovější: stejné písmo jako titulky, pevný sloupec s časem */
-.latest li{grid-template-columns:52px minmax(0,1fr);font-family:var(--display);font-stretch:82%;font-weight:700;font-size:16px;line-height:1.2}
-.latest time{font-family:var(--ui);font-stretch:100%;font-size:12px;padding-top:2px}
+.latest li{display:flex;flex-direction:column;gap:3px;font-family:var(--display);font-stretch:82%;font-weight:700;font-size:16px;line-height:1.2}
+.latest time{font-family:var(--ui);font-stretch:100%;font-size:12px;line-height:1.2}
 .latest-title{font-family:var(--ui);font-stretch:100%;font-size:12px;font-weight:800;letter-spacing:.08em}
 .search-hit mark{background:var(--red-soft,#f6e3e4);color:inherit}
