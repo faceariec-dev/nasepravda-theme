@@ -1,4 +1,19 @@
 /* Doplňky jen pro statickou demoverzi. */
+/* Barvy podle loga: červená #E6000E (pro drobný text o odstín tmavší kvůli čitelnosti) */
+:root{--red:#e0000d;--red-soft:#fde5e6;--photo-a:#2a2d34;--photo-b:#6b6f78}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff4048;--red-soft:#3d1416}}
+.btn{background:#e6000e;border-color:#e6000e}
+.btn.ghost{background:transparent;border-color:var(--ink)}
+.btn.btn-light{background:#fff;border-color:#fff;color:#16181d}
+.subscribe{background:#e6000e}
+.topbar b{color:#ff4048}
+/* Logo jako obrázek */
+.logo-img a{display:block}
+.logo-img img{height:clamp(34px,5.2vw,64px);width:auto;max-height:none;margin-inline:auto;display:block}
+.f-logo img{height:34px;width:auto;display:block}
+.menu-logo img{height:30px;width:auto;display:block}
+@media (max-width:780px){.logo-img img{margin-inline:0;height:34px}}
+@media (max-width:520px){.logo-img img{height:clamp(22px,7vw,30px)}}
 .demo-note{background:var(--red-soft,#f6e3e4);color:var(--ink,#16181d);font-family:var(--ui,system-ui,sans-serif);font-size:13px;text-align:center;padding:8px 16px}
 .demo-note a{text-decoration:underline}
 a.yt{display:block;position:relative}
