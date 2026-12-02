@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Stránka nenalezena – Naše pravda</title>
+<script>
+// Adresy mimo /docs/ přesměrujeme do demoverze, jinak ukážeme stránku 404 demoverze.
+(function () {
+	var base = location.pathname.split('/').slice(0, 2).join('/') + '/';
+	var rest = location.pathname.slice(base.length);
+	location.replace(base + 'docs/' + (rest.indexOf('docs/') === 0 ? '404.html' : (rest || 'index.html')));
+})();
+</script>
+</head>
+<body><p><a href="docs/index.html">Pokračovat na demoverzi webu Naše pravda</a></p></body>
+</html>
