@@ -81,6 +81,21 @@
 	});
 	document.querySelectorAll('.share-copy').forEach(function (b) { b.setAttribute('data-url', url); });
 
+	// Tlačítko Zpět nahoru: ukáže se po odrolování o víc než jednu obrazovku
+	var top = document.querySelector('.to-top');
+	if (top) {
+		top.hidden = false;
+		var onScroll = function () { top.classList.toggle('show', window.scrollY > window.innerHeight); };
+		window.addEventListener('scroll', onScroll, { passive: true });
+		onScroll();
+		top.addEventListener('click', function (ev) {
+			ev.preventDefault();
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+			var m = document.getElementById('obsah'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
+		});
+	}
+
 	// Hamburger menu
 	var panel = document.getElementById('np-menu');
 	var mbtn = document.querySelector('.menu-btn');
