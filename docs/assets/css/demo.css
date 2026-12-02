@@ -5,4 +5,38 @@ a.yt{display:block;position:relative}
 .demo-video{margin:0 0 1.2em}
 .demo-video .yt{position:relative;aspect-ratio:16/9;overflow:hidden}
 .demo-video .yt img{width:100%;height:100%;object-fit:cover}
+/* Hamburger a vysouvací menu */
+.menu-btn{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;color:var(--ink);font-family:var(--ui);font-weight:700;font-size:15px;cursor:pointer}
+.burger{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:2px;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:currentColor}
+.menu-btn:hover .burger{border-color:var(--ink)}
+.menu-panel{position:fixed;inset:0;z-index:50}
+.menu-panel[hidden]{display:none}
+.menu-backdrop{position:absolute;inset:0;background:rgba(10,11,14,.55)}
+.menu-drawer{position:absolute;top:0;left:0;bottom:0;width:min(380px,88vw);background:var(--paper);overflow-y:auto;padding:16px 22px 32px;box-shadow:0 0 40px rgba(0,0,0,.3);animation:np-slide .2s ease-out}
+@keyframes np-slide{from{transform:translateX(-100%)}to{transform:none}}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.menu-logo{font-family:var(--display);font-weight:900;font-stretch:72%;font-size:30px;text-transform:uppercase;line-height:1}
+.menu-logo span{color:var(--red)}
+.menu-search{padding:16px 0 4px}
+.menu-title{font-family:var(--ui);font-stretch:100%;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li{border-bottom:1px solid var(--line)}
+.menu-list a{display:block;padding:11px 0;font-family:var(--display);font-stretch:82%;font-weight:800;font-size:22px;line-height:1.1}
+.menu-list a[aria-current]{color:var(--red)}
+.menu-list a.sub{font-family:var(--ui);font-stretch:100%;font-weight:600;font-size:15px;padding:0 0 10px 16px;color:var(--muted)}
+.menu-list a:hover{color:var(--red)}
+.menu-list.small a{font-family:var(--ui);font-stretch:100%;font-weight:600;font-size:16px;padding:9px 0}
+body.menu-open{overflow:hidden}
+@media (max-width:780px){
+  .masthead .wrap{grid-template-columns:auto 1fr auto}
+  .mh-left{display:block}
+  .logo{grid-column:2;text-align:left}
+  .menu-label{display:none}
+}
+@media (max-width:520px){.burger{width:34px;height:34px}.mh-right .btn-eshop{display:none!important}}
+/* Nejnovější: stejné písmo jako titulky, pevný sloupec s časem */
+.latest li{grid-template-columns:52px minmax(0,1fr);font-family:var(--display);font-stretch:82%;font-weight:700;font-size:16px;line-height:1.2}
+.latest time{font-family:var(--ui);font-stretch:100%;font-size:12px;padding-top:2px}
+.latest-title{font-family:var(--ui);font-stretch:100%;font-size:12px;font-weight:800;letter-spacing:.08em}
 .search-hit mark{background:var(--red-soft,#f6e3e4);color:inherit}

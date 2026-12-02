@@ -81,6 +81,21 @@
 	});
 	document.querySelectorAll('.share-copy').forEach(function (b) { b.setAttribute('data-url', url); });
 
+	// Hamburger menu
+	var panel = document.getElementById('np-menu');
+	var mbtn = document.querySelector('.menu-btn');
+	if (panel && mbtn) {
+		var setMenu = function (open) {
+			panel.hidden = !open;
+			mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			document.body.classList.toggle('menu-open', open);
+			if (open) { var f = panel.querySelector('.menu-close'); if (f) f.focus(); } else { mbtn.focus(); }
+		};
+		mbtn.addEventListener('click', function () { setMenu(true); });
+		panel.addEventListener('click', function (ev) { if (ev.target.closest('[data-menu-close]')) setMenu(false); });
+		document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !panel.hidden) setMenu(false); });
+	}
+
 	var box = document.getElementById('search-results');
 	if (!box || !window.NP_INDEX) return;
 	var q = (new URLSearchParams(location.search).get('s') || '').trim();
