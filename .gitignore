@@ -1,0 +1,11 @@
+# Sestavený balíček šablony
+/dist/
+*.zip
+
+# Systémové a editorové soubory
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+node_modules/

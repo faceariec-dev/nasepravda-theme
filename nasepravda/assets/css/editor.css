@@ -1,0 +1,11 @@
+/* Editor článku: stejné písmo a šířka textu jako na webu. */
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-017F}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-latin.woff2) format("woff2");font-weight:500 900;font-stretch:70% 100%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-ext.woff2) format("woff2");font-weight:500 900;font-stretch:70% 100%;font-display:swap;unicode-range:U+0100-017F}
+body{font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.65;color:#16181d}
+h1,h2,h3,h4,.editor-post-title__input{font-family:"Archivo","Arial Narrow",Arial,sans-serif;font-stretch:82%;line-height:1.1}
+.wp-block{max-width:720px}
+.wp-block[data-align="wide"]{max-width:1000px}
+blockquote{border-left:4px solid #b3121f;margin-left:0;padding-left:20px;font-style:italic}
+a{color:#b3121f}

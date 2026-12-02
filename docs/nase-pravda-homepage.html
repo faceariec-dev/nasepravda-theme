@@ -1,0 +1,406 @@
+<title>Naše pravda – nová titulní strana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+<style>
+/* Layout: tištěný týdeník převedený na web. Titulní zpráva + „nové číslo“ vpravo, pak rubriky v pevné 12sloupcové mřížce. */
+:root{
+  --paper:#f7f7f5;
+  --surface:#ffffff;
+  --ink:#16181d;
+  --muted:#5d6068;
+  --line:#dcdcd8;
+  --red:#b3121f;
+  --red-ink:#ffffff;
+  --red-soft:#f6e3e4;
+  --photo-a:#2a2d34;
+  --photo-b:#6b6f78;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121317;--surface:#1b1d22;--ink:#ecebe7;--muted:#a3a5ac;--line:#2e3037;
+  --red:#e2414c;--red-ink:#ffffff;--red-soft:#3a1b1e;--photo-a:#30333b;--photo-b:#545862;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121317;--surface:#1b1d22;--ink:#ecebe7;--muted:#a3a5ac;--line:#2e3037;
+  --red:#e2414c;--red-ink:#ffffff;--red-soft:#3a1b1e;--photo-a:#30333b;--photo-b:#545862;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;margin:0}
+a{color:inherit;text-decoration:none}
+a:hover h2,a:hover h3,a:hover h4{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:82%;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* horní lišta */
+.topbar{background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.topbar .issue b{color:var(--red);filter:brightness(1.35)}
+.topbar nav{display:flex;gap:18px}
+.topbar nav a{opacity:.85}.topbar nav a:hover{opacity:1}
+
+/* hlavička */
+.masthead .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:22px 18px}
+.logo{grid-column:2;text-align:center;font-family:var(--display);font-weight:900;font-stretch:72%;font-size:clamp(44px,7vw,84px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+.logo span{color:var(--red)}
+.tagline{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:8px;font-stretch:100%}
+.mh-left{font-family:var(--ui);font-size:13px;color:var(--muted)}
+.mh-right{justify-self:end;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;font-size:14px;padding:10px 16px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:var(--red-ink);cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+
+/* navigace */
+.mainnav{border-top:3px solid var(--ink);border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.mainnav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.mainnav li a{display:block;padding:13px 14px;font-family:var(--ui);font-weight:700;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mainnav li a:hover,.mainnav li a[aria-current]{border-bottom-color:var(--red)}
+.mainnav li a.lm{color:var(--red)}
+
+/* štítky a meta */
+.kicker{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.meta{font-family:var(--ui);font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.dek{color:var(--muted);font-size:17px}
+
+/* foto placeholder */
+.ph{position:relative;background:
+  repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.035) 10px 20px),
+  linear-gradient(160deg,var(--photo-b),var(--photo-a));aspect-ratio:3/2;max-width:100%;overflow:hidden}
+.ph::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font-family:var(--ui);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.ph.wide{aspect-ratio:16/9}
+.ph .tag{position:absolute;top:0;left:0;background:var(--red);color:var(--red-ink);font-family:var(--ui);font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 10px;text-transform:uppercase}
+
+/* sekce */
+section{padding-block:36px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:22px}
+.sec-head h2{font-size:30px;font-weight:900;font-stretch:75%;text-transform:uppercase}
+.sec-head a{font-family:var(--ui);font-size:14px;font-weight:700;color:var(--red)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding-block:28px 8px}
+.lead{display:grid;gap:14px}
+.lead h1{font-size:clamp(32px,4.6vw,56px);font-weight:850}
+.lead .dek{font-size:20px;max-width:62ch}
+.side-stack{display:grid;gap:22px;align-content:start}
+.side-item{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.side-item h3{font-size:22px;font-weight:750}
+
+/* nové číslo */
+.issue-card{background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px}
+.cover{aspect-ratio:3/4.2;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;padding:7px;gap:5px;transform:rotate(-2deg)}
+.cover .c-logo{background:var(--red);color:#fff;font-family:var(--display);font-weight:900;font-stretch:65%;font-size:15px;text-transform:uppercase;text-align:center;padding:3px 0;line-height:1}
+.cover .c-photo{flex:1;background:linear-gradient(160deg,var(--photo-b),var(--photo-a))}
+.cover .c-head{font-family:var(--display);font-weight:900;font-stretch:70%;font-size:10px;line-height:1.05;text-transform:uppercase}
+.cover .c-line{height:3px;background:var(--line)}
+.issue-card h3{font-size:20px;font-weight:800}
+.issue-card p{font-size:15px;color:var(--muted)}
+.issue-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.issue-card .btn{padding:8px 12px;font-size:13px}
+
+/* aktuálně */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.card{display:grid;gap:10px;align-content:start}
+.card h3{font-size:21px;font-weight:750}
+
+/* komentáře */
+.opinions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line)}
+.op{padding:24px;display:grid;gap:14px;align-content:start;border-left:1px solid var(--line)}
+.op:first-child{border-left:0}
+.op .who{display:flex;gap:12px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:18px;flex:none}
+.op .who b{display:block;font-family:var(--ui);font-size:15px}
+.op .who span{font-family:var(--ui);font-size:13px;color:var(--muted)}
+.op h3{font-family:var(--serif);font-stretch:100%;font-weight:600;font-style:italic;font-size:24px;line-height:1.2}
+
+/* rozhovory */
+.interviews{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+.iv-main{display:grid;gap:14px}
+.quote{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.2;font-weight:500}
+.quote::before{content:"„";color:var(--red);font-weight:700}
+.quote::after{content:"“";color:var(--red);font-weight:700}
+.iv-list{display:grid;gap:20px;align-content:start}
+.iv-item{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+.iv-item .ph{aspect-ratio:1}
+.iv-item h3{font-size:19px;font-weight:750}
+
+/* kultura + nejčtenější */
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid3 .card h3{font-size:19px}
+.popular{background:var(--surface);border:1px solid var(--line);padding:20px 22px}
+.popular h2{font-size:22px;font-weight:900;font-stretch:75%;text-transform:uppercase;margin-bottom:8px}
+.popular ol{list-style:none;margin:0;padding:0;counter-reset:pop}
+.popular li{counter-increment:pop;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.popular li:first-child{border-top:0}
+.popular li::before{content:counter(pop);font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.popular h4{font-size:17px;font-weight:700}
+
+/* předplatné */
+.subscribe{background:var(--red);color:var(--red-ink)}
+.subscribe .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:40px}
+.subscribe h2{font-size:clamp(30px,3.6vw,44px);font-weight:900;font-stretch:75%;text-transform:uppercase}
+.subscribe p{font-size:18px;margin-top:10px;opacity:.92;max-width:52ch}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan{border:2px solid rgba(255,255,255,.55);padding:16px;display:grid;gap:4px}
+.plan b{font-family:var(--ui);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.plan .price{font-family:var(--display);font-weight:900;font-size:32px;font-stretch:80%;font-variant-numeric:tabular-nums}
+.plan span{font-family:var(--ui);font-size:13px;opacity:.85}
+.subscribe .btn{background:var(--surface);color:var(--ink);border-color:var(--surface);grid-column:1/-1;justify-content:center}
+
+/* cestujete s námi */
+.travel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line)}
+.travel .ph{aspect-ratio:auto;min-height:220px}
+.travel .txt{padding:28px;display:grid;gap:12px;align-content:center}
+.travel h3{font-size:28px;font-weight:850}
+
+/* patička */
+footer{background:var(--ink);color:var(--paper);margin-top:36px}
+footer .wrap{padding-block:40px 24px;display:grid;gap:28px}
+.f-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.f-logo{font-family:var(--display);font-weight:900;font-stretch:72%;font-size:34px;text-transform:uppercase;line-height:1}
+.f-logo span{color:var(--red);filter:brightness(1.35)}
+footer h5{font-family:var(--ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;opacity:.6}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-family:var(--ui);font-size:15px}
+footer p{font-family:var(--ui);font-size:14px;opacity:.75;margin-top:10px;max-width:40ch}
+.f-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ui);font-size:13px;opacity:.65}
+.proto-note{background:var(--red-soft);color:var(--ink);font-family:var(--ui);font-size:13px;text-align:center;padding:8px 16px}
+
+/* responzivita */
+@media (max-width:1020px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opinions{grid-template-columns:1fr}
+  .op{border-left:0;border-top:1px solid var(--line)}.op:first-child{border-top:0}
+  .split,.interviews,.subscribe .wrap{grid-template-columns:1fr}
+  .f-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr}
+  .masthead .wrap{grid-template-columns:1fr auto}
+  .logo{grid-column:1;text-align:left}
+  .mh-left{display:none}
+  .mh-right .btn.ghost{display:none}
+  .grid3{grid-template-columns:1fr 1fr}
+  .travel{grid-template-columns:1fr}
+  .topbar nav{display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .grid4,.grid3,.plans,.f-top{grid-template-columns:1fr}
+  .mh-right .btn{padding:8px 12px;font-size:13px}
+  .issue-card{grid-template-columns:90px minmax(0,1fr)}
+  .iv-item{grid-template-columns:84px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="proto-note">Prototyp redesignu. Texty článků jsou z aktuální titulní strany, fotky, data a ceny jsou jen ukázkové.</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="issue">Středa 4. listopadu 2026 · <b>Číslo 45</b> v prodeji od čtvrtka</div>
+    <nav aria-label="Odkazy">
+      <a href="#">Předplatné</a><a href="#">E-shop Futura</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">Kontakt</a>
+    </nav>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mh-left">Levicový týdeník<br>vychází každý čtvrtek</div>
+    <a class="logo" href="#">Naše <span>pravda</span><span class="tagline">týdeník, který čte i mezi řádky</span></a>
+    <div class="mh-right">
+      <button class="icon-btn" type="button" aria-label="Hledat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="btn ghost" href="#">E-shop</a>
+      <a class="btn" href="#predplatne">Předplatit</a>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Rubriky">
+  <div class="wrap">
+    <ul>
+      <li><a href="#" aria-current="page">Titulní strana</a></li>
+      <li><a href="#aktualne">Aktuálně</a></li>
+      <li><a href="#komentare">Komentáře</a></li>
+      <li><a href="#rozhovory">Rozhovory</a></li>
+      <li><a href="#kultura">Kultura a historie</a></li>
+      <li><a href="#" class="lm">Na levou míru</a></li>
+      <li><a href="#cestujeme">Cestujete s námi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <a class="lead" href="#">
+        <div class="ph wide" data-label="Foto: redakce NP"><span class="tag">Fotoreportáž</span></div>
+        <span class="kicker">Aktuálně</span>
+        <h1>Nechci platit propagandu ČT pod výhružkou exekucí! Komunisté protestovali před Českým rozhlasem</h1>
+        <p class="dek">Desítky lidí se sešly před budovou rozhlasu na Vinohradské. Přinášíme fotografie z protestu a hlasy těch, kdo odmítají povinné poplatky.</p>
+        <div class="meta"><b>Redakce NP</b><span>·</span><span>4. 11. 2026</span><span>·</span><span>24 fotografií</span></div>
+      </a>
+
+      <aside class="side-stack" aria-label="Další zprávy a nové číslo">
+        <div class="issue-card" id="cislo">
+          <div class="cover" aria-hidden="true">
+            <div class="c-logo">Naše pravda</div>
+            <div class="c-photo"></div>
+            <div class="c-head">Ach, ty byty…</div>
+            <div class="c-line"></div><div class="c-line" style="width:70%"></div>
+          </div>
+          <div>
+            <span class="kicker">Nové číslo · od čtvrtka</span>
+            <h3>Ach, ty byty… Debata o krizi, kterou nikdo neřeší</h3>
+            <p>V trafikách od 5. listopadu, nebo pohodlně domů ve schránce.</p>
+            <div class="row"><a class="btn" href="#predplatne">Předplatit</a><a class="btn ghost" href="#">Co v čísle najdete</a></div>
+          </div>
+        </div>
+
+        <a class="side-item" href="#">
+          <span class="kicker">Z domova</span>
+          <h3>Dozimetr už brzy i na vaší radnici?!</h3>
+          <div class="meta"><b>Redakce NP</b><span>· 3. 11.</span></div>
+        </a>
+        <a class="side-item" href="#">
+          <span class="kicker">Z domova</span>
+          <h3>Roman Roun: Jak jsem byl u „posledního diktátora v Evropě“</h3>
+          <div class="meta"><b>Roman Roun</b><span>· 2. 11.</span></div>
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <section id="aktualne">
+    <div class="wrap">
+      <div class="sec-head"><h2>Aktuálně</h2><a href="#">Všechny zprávy →</a></div>
+      <div class="grid4">
+        <a class="card" href="#"><div class="ph" data-label="Ilustrační foto"></div><span class="kicker">Doprava</span><h3>Problematická dopravní politika nejen Česka</h3><div class="meta"><b>Redakce NP</b><span>· 2. 11.</span></div></a>
+        <a class="card" href="#"><div class="ph" data-label="Foto"></div><span class="kicker">Bydlení</span><h3>Ach, ty byty… Debata o krizi, kterou nikdo neřeší</h3><div class="meta"><b>Redakce NP</b><span>· 1. 11.</span></div></a>
+        <a class="card" href="#"><div class="ph" data-label="Foto"></div><span class="kicker">Svět</span><h3>Proč se demonstruje ve Francii</h3><div class="meta"><b>Redakce NP</b><span>· 31. 10.</span></div></a>
+        <a class="card" href="#"><div class="ph" data-label="Foto"></div><span class="kicker">Politika</span><h3>Kateřina Konečná ke svému odchodu z KSČM</h3><div class="meta"><b>Redakce NP</b><span>· 30. 10.</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="komentare">
+    <div class="wrap">
+      <div class="sec-head"><h2>Komentáře</h2><a href="#">Všechny komentáře →</a></div>
+      <div class="opinions">
+        <a class="op" href="#">
+          <div class="who"><div class="avatar">KK</div><div><b>Kateřina Konečná</b><span>Prohlášení</span></div></div>
+          <h3>Ke svému odchodu z KSČM</h3>
+          <div class="meta"><span>30. 10. 2026 · 4 min čtení</span></div>
+        </a>
+        <a class="op" href="#">
+          <div class="who"><div class="avatar">CJ</div><div><b>Caitlin Johnstoneová</b><span>Australská publicistka</span></div></div>
+          <h3>Sionismus je zjevně rasistická ideologie</h3>
+          <div class="meta"><span>29. 10. 2026 · 6 min čtení</span></div>
+        </a>
+        <a class="op" href="#">
+          <div class="who"><div class="avatar">VP</div><div><b>Vítek Prokop</b><span>Komentátor</span></div></div>
+          <h3>Nastal čas okupovat Brusel</h3>
+          <div class="meta"><span>27. 10. 2026 · 5 min čtení</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rozhovory">
+    <div class="wrap">
+      <div class="sec-head"><h2>Rozhovory</h2><a href="#">Všechny rozhovory →</a></div>
+      <div class="interviews">
+        <a class="iv-main" href="#">
+          <div class="ph wide" data-label="Foto: archiv NP"><span class="tag">Exkluzivně</span></div>
+          <p class="quote">Vláda je unavena z vládnutí. Doufám, že se vynoří silná osobnost</p>
+          <div class="meta"><b>Miloš Zeman</b><span>· exkluzivně pro Naši pravdu</span></div>
+        </a>
+        <div class="iv-list">
+          <a class="iv-item" href="#"><div class="ph" data-label="Foto"></div><div><span class="kicker">Technologie</span><h3>Pavel Tuček: Umělá inteligence – začátek konce?!</h3></div></a>
+          <a class="iv-item" href="#"><div class="ph" data-label="Foto"></div><div><span class="kicker">Svět</span><h3>Proč se demonstruje ve Francii</h3></div></a>
+          <a class="iv-item" href="#"><div class="ph" data-label="Foto"></div><div><span class="kicker">Reportáž</span><h3>Jak jsem byl u „posledního diktátora v Evropě“</h3></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kultura">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head"><h2>Kultura a historie</h2><a href="#">Více →</a></div>
+        <div class="grid3">
+          <a class="card" href="#"><div class="ph" data-label="Film"></div><span class="kicker">Film</span><h3>Naza, dokument odhalující pozadí genocidy v Gaze</h3></a>
+          <a class="card" href="#"><div class="ph" data-label="Hudba"></div><span class="kicker">Hudba</span><h3>Autor hudby nezměrné síly</h3></a>
+          <a class="card" href="#"><div class="ph" data-label="Historie"></div><span class="kicker">Historie</span><h3>Od malé skupiny revolucionářů ke světové velmoci</h3></a>
+          <a class="card" href="#"><div class="ph" data-label="Film"></div><span class="kicker">Film</span><h3>Filmová báseň Soy Cuba</h3></a>
+          <a class="card" href="#"><div class="ph" data-label="Literatura"></div><span class="kicker">Literatura</span><h3>Víc než autor Pygmalionu</h3></a>
+          <a class="card" href="#"><div class="ph" data-label="Osobnosti"></div><span class="kicker">Osobnosti</span><h3>Stála pevně za svými ideály</h3></a>
+        </div>
+      </div>
+      <aside class="popular" aria-label="Nejčtenější">
+        <h2>Nejčtenější</h2>
+        <ol>
+          <li><a href="#"><h4>Habsburkové na českém trůnu: 500 let</h4></a></li>
+          <li><a href="#"><h4>Vítek Prokop: Nastal čas okupovat Brusel</h4></a></li>
+          <li><a href="#"><h4>Památník vítězství, které nelze přepsat</h4></a></li>
+          <li><a href="#"><h4>Zeman exkluzivně pro NP: Vláda je unavena z vládnutí</h4></a></li>
+          <li><a href="#"><h4>Dozimetr už brzy i na vaší radnici?!</h4></a></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="subscribe" id="predplatne" aria-label="Předplatné">
+    <div class="wrap">
+      <div>
+        <span class="kicker" style="color:inherit;opacity:.8">Předplatné tištěné verze</span>
+        <h2>Naše pravda každý čtvrtek ve vaší schránce</h2>
+        <p>Předplatné je nejlepší způsob, jak nezávislý levicový týdeník podpořit. Dostanete každé číslo dřív, než dorazí do trafik.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><b>Půlroční</b><span class="price">— Kč</span><span>26 čísel</span></div>
+        <div class="plan"><b>Roční</b><span class="price">— Kč</span><span>52 čísel</span></div>
+        <a class="btn" href="#">Objednat předplatné</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cestujeme">
+    <div class="wrap">
+      <div class="sec-head"><h2>Cestujete s námi</h2><a href="#">Všechny zájezdy →</a></div>
+      <div class="travel">
+        <div class="ph" data-label="Foto: zájezd"></div>
+        <div class="txt">
+          <span class="kicker">Zájezdy pro čtenáře</span>
+          <h3>Poznávejte svět s redakcí Naší pravdy</h3>
+          <p class="dek">Tady bude aktuální nabídka zájezdů pro čtenáře s termíny a cenami. Rubrika dostane na titulní straně vlastní místo.</p>
+          <div><a class="btn ghost" href="#">Zobrazit nabídku</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo">Naše <span>pravda</span></div>
+        <p>Levicový týdeník o politice, společnosti, kultuře a historii. Vydává Futura, a.s.</p>
+      </div>
+      <div><h5>Rubriky</h5><ul><li><a href="#">Aktuálně</a></li><li><a href="#">Komentáře</a></li><li><a href="#">Rozhovory</a></li><li><a href="#">Kultura a historie</a></li><li><a href="#">Na levou míru</a></li></ul></div>
+      <div><h5>Čtenářům</h5><ul><li><a href="#">Předplatné</a></li><li><a href="#">E-shop Futura</a></li><li><a href="#">Cestujete s námi</a></li><li><a href="#">Grafické studio</a></li></ul></div>
+      <div><h5>Redakce</h5><ul><li>redakce@nasepravda.cz</li><li><a href="#">Kontakt</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 Naše pravda · Vydavatel Futura, a.s.</span><span>Všechna práva vyhrazena</span></div>
+  </div>
+</footer>
