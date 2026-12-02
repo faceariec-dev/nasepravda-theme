@@ -1,0 +1,8 @@
+/* Doplňky jen pro statickou demoverzi. */
+.demo-note{background:var(--red-soft,#f6e3e4);color:var(--ink,#16181d);font-family:var(--ui,system-ui,sans-serif);font-size:13px;text-align:center;padding:8px 16px}
+.demo-note a{text-decoration:underline}
+a.yt{display:block;position:relative}
+.demo-video{margin:0 0 1.2em}
+.demo-video .yt{position:relative;aspect-ratio:16/9;overflow:hidden}
+.demo-video .yt img{width:100%;height:100%;object-fit:cover}
+.search-hit mark{background:var(--red-soft,#f6e3e4);color:inherit}

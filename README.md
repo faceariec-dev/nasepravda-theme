@@ -1,33 +1,29 @@
-# Naše pravda – WordPress šablona
+# Naše pravda – demoverze nového webu
 
-Vlastní šablona pro web Naše pravda. Bez page builderu, bez jQuery a bez povinných pluginů.
+Statická demoverze redesignu webu Naše pravda. Jen HTML, CSS, JavaScript a obrázky, bez WordPressu a bez serveru. Do WordPressu se web převede později.
 
-## Obsah repozitáře
+## Jak demoverzi otevřít
 
-| Složka / soubor | Co obsahuje |
+- **Online (GitHub Pages):** https://faceariec-dev.github.io/nasepravda-theme/
+  Pages je potřeba jednou zapnout v *Settings → Pages*: zdroj „Deploy from a branch“, větev `main`, složka `/docs`.
+- **Na počítači:** stáhněte repozitář (*Code → Download ZIP*), rozbalte ho a otevřete `docs/index.html` v prohlížeči. Všechny cesty jsou relativní, takže vše funguje i bez internetu.
+
+## Co v demoverzi je
+
+| Stránka | Soubor |
 |---|---|
-| `nasepravda/` | samotná šablona WordPressu (podrobný návod v [`nasepravda/README.md`](nasepravda/README.md)) |
-| `docs/` | statický náhled titulní strany a snímky obrazovky |
-| `bin/build-zip.sh` | skript, který sestaví instalační balíček `dist/nasepravda.zip` |
+| Titulní strana | `docs/index.html` |
+| Rubriky (Aktuálně s podrubrikami, Komentáře, Rozhovory, Kultura a historie, Na levou míru, Cestujete s námi, Videa) | `docs/rubrika-*.html` |
+| Články (31) | `docs/clanek-*.html` |
+| Archiv tištěných čísel a detail čísla | `docs/cisla.html`, `docs/cislo-*.html` |
+| Hledání (funguje přímo v prohlížeči) | `docs/hledani.html` |
+| Stránka 404 | `docs/404.html` |
+| Předplatné, E-shop, Podpořte nás, O nás, Ochrana osobních údajů, O demoverzi | `docs/*.html` |
 
-## Náhled
+Sdílené soubory jsou v `docs/assets/`: styly (`css/`), skripty (`js/`), písma Archivo a Newsreader (`fonts/`, licence SIL OFL) a ukázkové fotografie a obálky (`img/`).
 
-- [Přehled náhledů](docs/index.html)
-- [Interaktivní náhled titulní strany](docs/nase-pravda-homepage.html)
-- Snímky: [titulka – počítač](docs/nahledy/titulka-pocitac.png), [titulka – mobil](docs/nahledy/titulka-mobil.png), [článek](docs/nahledy/clanek-pocitac.png), [rubrika](docs/nahledy/rubrika-pocitac.png), [archiv čísel](docs/nahledy/archiv-cisel.png), [detail čísla](docs/nahledy/detail-cisla.png)
+Web se přizpůsobí mobilu i počítači a má tmavý režim podle nastavení zařízení.
 
-![Titulní strana](docs/nahledy/titulka-pocitac.png)
+## Co je jen ukázka
 
-## Sestavení a instalace
-
-```bash
-./bin/build-zip.sh
-```
-
-Vznikne `dist/nasepravda.zip`. Ten nahrajte ve WordPressu přes **Vzhled → Šablony → Přidat novou → Nahrát šablonu** a šablonu aktivujte. Bez skriptu stačí složku `nasepravda/` zabalit do zipu tak, aby byla v archivu jako kořenová složka.
-
-Další nastavení (Přizpůsobit, menu, logo, co zkontrolovat před spuštěním) popisuje [`nasepravda/README.md`](nasepravda/README.md).
-
-## Písma
-
-Archivo a Newsreader jsou ve šabloně uložené lokálně, licence SIL Open Font License (`nasepravda/assets/fonts/OFL-*.txt`).
+Titulky článků odpovídají současnému webu. Texty článků, fotografie, data a ceny jsou ukázkové. Videa, e-shop, platby a komentáře čtenářů budou fungovat až na ostrém webu ve WordPressu.
